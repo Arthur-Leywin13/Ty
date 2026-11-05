@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Anniversaire de Rose"
+description = "Une page anniversaire personnelle avec une lettre, une galerie de photos, quatre chansons et des confettis."
+version = "1.0.0"
+id = "artifacts/anniversaire-rose"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20088
+
+[services.development]
+run = "pnpm --filter @workspace/anniversaire-rose run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/anniversaire-rose", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/anniversaire-rose/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20088"
+BASE_PATH = "/"
