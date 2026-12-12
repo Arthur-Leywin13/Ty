@@ -1,0 +1,14 @@
+#:schema https://json.schemastore.org/netlify.json
+
+[build]
+  command = "PORT=5173 BASE_PATH=/ pnpm --filter @workspace/anniversaire-rose run build"
+  publish = "artifacts/anniversaire-rose/dist/public"
+
+[build.environment]
+  # Lockfile v9, `catalog:` and `minimumReleaseAge` in pnpm-workspace.yaml need pnpm 10.16+
+  PNPM_VERSION = "10.30.3"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
