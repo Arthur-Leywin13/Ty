@@ -1,0 +1,9 @@
+# This is NOT a RedwoodJS project. Do not delete without reading this.
+#
+# The Netlify CLI (`netlify deploy` run from the repo root) detects the pnpm
+# workspace and refuses to run non-interactively unless a single package is
+# selected with --filter. Netlify's project detection skips workspace
+# detection when a redwood.toml file exists at the base directory, which lets
+# the CLI deploy using the root netlify.toml (which builds and publishes
+# artifacts/anniversaire-rose). Build command and publish directory are set
+# explicitly in netlify.toml, so no RedwoodJS defaults are used.
